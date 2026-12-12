@@ -256,13 +256,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   rail.addEventListener("keydown",function(e){if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
   function railState(){
     var idx=0;
-    for(var i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<=150)idx=i}
+    for(var i=0;i<cards.length;i++){if(cards[i].getBoundingClientRect().top<=94+i*12+1)idx=i}
     var progress=idx/(cards.length-1);
     $("#rcount").textContent=(idx+1)+" / "+cards.length;
     $("#bar").style.width=Math.max(12,progress*100)+"%";
     prev.disabled=idx===0;next.disabled=idx===cards.length-1;
   }
-  rail.addEventListener("scroll",railState,{passive:true});window.addEventListener("resize",railState);railState();
+  window.addEventListener("scroll",railState,{passive:true});window.addEventListener("resize",railState);railState();
   // drag to scroll with a mouse
   (function(){var d=false,sy=0,st=0,moved=false;
     rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;moved=false;sy=e.clientY;st=window.scrollY});
