@@ -78,30 +78,28 @@ section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--line)}
 h2{font-weight:300;font-size:clamp(30px,4.6vw,56px);letter-spacing:-.035em;line-height:1.05;margin:0;max-width:16em;text-wrap:balance}
 .sec-head p{max-width:420px;margin:0;color:var(--muted)}
 
-/* projects */
-.rail-wrap{position:relative}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:none;margin-inline:calc(-1*max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px))}
-.rail::-webkit-scrollbar{display:none}
-.card{--mx:50%;--my:50%;position:relative;flex:0 0 min(420px,82vw);scroll-snap-align:start;border:1px solid var(--line);border-radius:22px;padding:28px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg-2);overflow:hidden;isolation:isolate;transition:border-color .4s,transform .6s var(--ease)}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%);opacity:0;transition:opacity .4s}
-.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-6px)}
-.card:hover::before{opacity:1}
-.card .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
-.card .glyph{width:84px;height:84px;color:var(--fg);transition:transform 1.2s var(--ease)}
-.card:hover .glyph{transform:rotate(60deg)}
-.card h3{font-weight:300;font-size:34px;letter-spacing:-.035em;line-height:1.05;margin:0 0 12px}
-.card p{margin:0 0 20px;color:var(--muted)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 11px;color:var(--muted)}
-.more{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:500}
-.more svg{transition:transform .4s var(--ease)}
-.card:hover .more svg{transform:translate(4px,-4px)}
-.rail-ctl{display:flex;align-items:center;gap:14px;margin-top:10px}
-.rail-ctl .icon-btn:hover{transform:none;border-color:var(--accent)}
-.rail-ctl .icon-btn:disabled{opacity:.3;cursor:default}
-.bar{flex:1;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
-.bar i{display:block;height:100%;width:20%;background:var(--accent);transition:width .3s}
-
+/* project chapters: editorial, vertical scroll narrative */
+.project-intro{max-width:760px;margin-bottom:clamp(48px,7vw,88px)}
+.project-intro .eyebrow,.chapter-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.project-intro h2{font-size:clamp(38px,6vw,76px);max-width:12em;margin:16px 0 22px}
+.project-intro p{max-width:520px;color:var(--muted);font-size:17px;margin:0}
+.chapter{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.55fr);gap:clamp(28px,6vw,84px);padding-block:clamp(42px,7vw,82px);border-top:1px solid var(--line);position:relative}
+.chapter-side{position:sticky;top:110px;align-self:start}
+.chapter-no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.12em}
+.chapter-side h3{font-size:clamp(27px,3.5vw,44px);font-weight:300;letter-spacing:-.04em;line-height:1.05;margin:18px 0}
+.chapter-side p{max-width:250px;color:var(--muted);font-size:14px}
+.chapter-projects{border-top:1px solid var(--line)}
+.project-row{display:grid;grid-template-columns:72px minmax(0,1fr) 34px;gap:18px;align-items:start;padding:27px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.project-row:hover{padding-left:10px}
+.project-index{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:7px}
+.project-row h4{font-size:clamp(23px,3vw,34px);font-weight:400;letter-spacing:-.035em;line-height:1.1;margin:0 0 10px}
+.project-row p{color:var(--muted);margin:0;max-width:620px;font-size:15px}
+.project-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.project-tags span{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:4px 9px}
+.project-link{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.project-row:hover .project-link{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:translate(2px,-2px)}
+.project-link svg{width:15px;height:15px}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;gap:22px}.chapter-side{position:relative;top:auto}.chapter-side p{max-width:460px}.project-row{grid-template-columns:42px minmax(0,1fr) 30px;gap:10px}.project-row p{font-size:14px}}
 /* contact */
 .contact h2{font-size:clamp(40px,8vw,104px);max-width:9em;margin-bottom:40px;line-height:.98}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -165,17 +163,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="work">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Projects across privacy, infrastructure and identity.</h2>
-      <p>Each card opens the matching repositories on GitHub. Drag, scroll or use the arrows.</p>
+    <div class="project-intro">
+      <span class="eyebrow">Selected work / 2026</span>
+      <h2>Built to move ideas onchain.</h2>
+      <p>A collection of products and infrastructure exploring payments, privacy, identity and the systems that make Web3 work.</p>
     </div>
-    <div class="rail-wrap">
-      <div class="rail" id="rail" tabindex="0" aria-label="Featured projects"></div>
-      <div class="rail-ctl">
-        <button class="icon-btn" id="prev" type="button" aria-label="Previous project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <div class="bar"><i id="bar"></i></div>
-        <span class="mono" id="rcount">1 / 8</span>
-        <button class="icon-btn" id="next" type="button" aria-label="Next project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="chapter">
+      <div class="chapter-side">
+        <span class="chapter-no">01 / INFRASTRUCTURE</span>
+        <h3>Build the rails.</h3>
+        <p>Reusable systems that make onchain applications more capable, connected and accessible.</p>
+      </div>
+      <div class="chapter-projects">
+        <a class="project-row" href="https://github.com/fishacrypt/gas_station" target="_blank" rel="noopener"><span class="project-index">01</span><div><h4>QMS Gas Station</h4><p>Reusable gas sponsorship infrastructure for QMS, with app activation, relayer authorization, sponsor vaults and onchain quota protection.</p><div class="project-tags"><span>Gasless transactions</span><span>ERC-4337 infrastructure</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="project-row" href="https://github.com/fishacrypt/qrossbridge" target="_blank" rel="noopener"><span class="project-index">02</span><div><h4>QROS / BucketBridge</h4><p>Cross-chain infrastructure connecting QMS with other networks through prefunded liquidity and validator attestations.</p><div class="project-tags"><span>Cross-chain</span><span>Bridge infrastructure</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="project-row" href="https://github.com/fishacrypt/dive" target="_blank" rel="noopener"><span class="project-index">03</span><div><h4>Dive</h4><p>A builder-focused tool for working with onchain data and services more directly.</p><div class="project-tags"><span>Developer tools</span><span>Infrastructure</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-side">
+        <span class="chapter-no">02 / ONCHAIN PRODUCTS</span>
+        <h3>Make onchain useful.</h3>
+        <p>Products designed around real user actions: moving value, managing assets and protecting transactions.</p>
+      </div>
+      <div class="chapter-projects">
+        <a class="project-row" href="https://github.com/fishacrypt/qpay" target="_blank" rel="noopener"><span class="project-index">04</span><div><h4>QPay</h4><p>Stablecoin payments and programmable commerce on QDay, with payment requests, QR codes, invoices, merchant analytics and transaction verification.</p><div class="project-tags"><span>Stablecoin payments</span><span>QDay</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="project-row" href="https://github.com/fishacrypt/QPouch" target="_blank" rel="noopener"><span class="project-index">05</span><div><h4>QPouch</h4><p>A lightweight onchain app for holding and moving digital assets, with a growing set of QMS ecosystem tools.</p><div class="project-tags"><span>Onchain app</span><span>QMS ecosystem</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="project-row" href="https://github.com/fishacrypt/shadow-protocol" target="_blank" rel="noopener"><span class="project-index">06</span><div><h4>Shadow Protocol</h4><p>Privacy-focused onchain transactions, designed around revealing only the information that needs to be public.</p><div class="project-tags"><span>Privacy</span><span>Smart contracts</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      </div>
+    </div>
+    <div class="chapter">
+      <div class="chapter-side">
+        <span class="chapter-no">03 / IDENTITY & COMMUNITY</span>
+        <h3>Put people first.</h3>
+        <p>Tools for trusted participation, portable identity and stronger digital communities.</p>
+      </div>
+      <div class="chapter-projects">
+        <a class="project-row" href="https://github.com/fishacrypt/postcode" target="_blank" rel="noopener"><span class="project-index">07</span><div><h4>PostcodeProof</h4><p>Consent-based digital address credentials and Nigerian postcode verification, with privacy-conscious sharing.</p><div class="project-tags"><span>Digital identity</span><span>Address verification</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+        <a class="project-row" href="https://github.com/fishacrypt/entropy" target="_blank" rel="noopener"><span class="project-index">08</span><div><h4>Entropy Community Pass</h4><p>A shareable membership card that turns an X handle into a personalized pass for the Entropy creator community.</p><div class="project-tags"><span>Community</span><span>Digital membership</span></div></div><span class="project-link" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       </div>
     </div>
   </div>
@@ -211,64 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)};
-  var GH="https://github.com/fishacrypt";
-  var q=function(t){return GH+"?tab=repositories&q="+encodeURIComponent(t)};
-
-  var projects=[
-    {n:"Shadow Protocol",c:["Privacy","Smart contracts"],d:"Private transactions on-chain, where you reveal only what has to be revealed.",q:"shadow",g:0},
-    {n:"QPouch",c:["On-chain app"],d:"A simple pouch for holding and moving on-chain assets without the clutter.",q:"qpouch",g:1},
-    {n:"QROS / BucketBridge",c:["Infrastructure"],d:"Infrastructure plumbing that connects services to each other and to on-chain apps.",q:"bucketbridge",g:2},
-    {n:"Dive",c:["Infrastructure"],d:"A builder's tool for working with on-chain data and services more directly.",q:"dive",g:3},
-    {n:"PostcodeProof",c:["Digital identity","Address verification"],d:"Consent-based digital address credentials and Nigerian postcode verification, with privacy-conscious sharing.",url:"https://github.com/fishacrypt/postcode",g:4},
-    {n:"Entropy Community Pass",c:["Community","Digital membership"],d:"A shareable membership card that turns an X handle into a personalized pass and helps members amplify the Entropy creator program.",url:"https://github.com/fishacrypt/entropy",g:5},
-    {n:"QPay",c:["Stablecoin payments","QDay"],d:"Stablecoin payments and programmable commerce on QDay, with payment requests, QR codes, invoices, merchant analytics and transaction verification.",url:"https://github.com/fishacrypt/qpay",g:6},
-    {n:"QMS Gas Station",c:["Gasless transactions","ERC-4337 infrastructure"],d:"Reusable gas sponsorship infrastructure for QMS, with app activation, relayer authorization, sponsor vaults and on-chain quota protection.",url:"https://github.com/fishacrypt/gas_station",g:7}
-  ];
-
-  /* dotted orbit marks, each project slightly different */
-  function glyph(i){
-    var rings=[[36,0],[28,1],[20,2]].slice(0,2+(i%2));
-    var s='<svg class="glyph" viewBox="0 0 84 84" fill="none" aria-hidden="true">';
-    rings.forEach(function(r,k){s+='<circle cx="42" cy="42" r="'+r[0]+'" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 5" stroke-linecap="round" opacity="'+(0.9-k*0.2)+'"/>'});
-    var a=(i*72+20)*Math.PI/180;
-    s+='<circle cx="'+(42+36*Math.cos(a)).toFixed(1)+'" cy="'+(42+36*Math.sin(a)).toFixed(1)+'" r="3.2" fill="var(--accent)"/>';
-    s+='<circle cx="42" cy="42" r="'+(4+i)+'" fill="currentColor"/></svg>';
-    return s;
-  }
-  var arrow='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-
-  /* projects rail */
-  var rail=$("#rail");
-  projects.forEach(function(p,i){
-    var a=document.createElement("a");
-    a.className="card";a.href=p.url||q(p.q);a.target="_blank";a.rel="noopener";
-    a.setAttribute("aria-label",p.n+", view repositories on GitHub");
-    a.innerHTML='<div class="top">'+glyph(p.g)+'<span class="mono">'+(i+1)+' / '+projects.length+'</span></div>'+
-      '<div><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="chips">'+p.c.map(function(c){return '<span class="chip">'+c+'</span>'}).join("")+'</div>'+
-      '<span class="more">View on GitHub '+arrow+'</span></div>';
-    a.addEventListener("pointermove",function(e){var r=a.getBoundingClientRect();a.style.setProperty("--mx",(e.clientX-r.left)+"px");a.style.setProperty("--my",(e.clientY-r.top)+"px")});
-    rail.appendChild(a);
-  });
-  var cards=rail.children,prev=$("#prev"),next=$("#next");
-  function step(dir){var w=cards[0].getBoundingClientRect().width+16;rail.scrollBy({left:dir*w,behavior:"smooth"})}
-  prev.addEventListener("click",function(){step(-1)});next.addEventListener("click",function(){step(1)});
-  rail.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
-  function railState(){
-    var max=rail.scrollWidth-rail.clientWidth,x=rail.scrollLeft,w=cards[0].getBoundingClientRect().width+16;
-    var idx=Math.min(cards.length-1,Math.round(x/w));
-    $("#rcount").textContent=(idx+1)+" / "+cards.length;
-    $("#bar").style.width=Math.max(12,(max>0?x/max:1)*100)+"%";
-    prev.disabled=x<4;next.disabled=x>max-4;
-  }
-  rail.addEventListener("scroll",railState,{passive:true});window.addEventListener("resize",railState);railState();
-  // drag to scroll with a mouse
-  (function(){var d=false,sx=0,sl=0,moved=false;
-    rail.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;moved=false;sx=e.clientX;sl=rail.scrollLeft});
-    window.addEventListener("pointermove",function(e){if(!d)return;var dx=e.clientX-sx;if(Math.abs(dx)>6){moved=true;rail.style.scrollSnapType="none";rail.scrollLeft=sl-dx}});
-    window.addEventListener("pointerup",function(){if(!d)return;d=false;rail.style.scrollSnapType="";});
-    rail.addEventListener("click",function(e){if(moved){e.preventDefault();moved=false}},true);
-  })();
-
+  /* Project chapters are semantic links in the document; no carousel script needed. */
   /* header, menu, theme */
   var hd=$("header");
   function onScroll(){hd.classList.toggle("stuck",window.scrollY>8)}
